@@ -46,36 +46,36 @@ gup_install_usage() {
   echo "  update          update script for apt update"
   echo "  devsetup        common dev tool setup"
   echo ""
-  echo "Language Development - Go Commands:"
+  echo "Language Development - Go:"
   echo "  go              go programming language"
   echo "  tinygo          tinygo is a Go compiler for small places"
   echo "  gopls           Go language server"
   echo "  dlv             Delve is a source level debugger for Go programs"
   echo "  godev           Go dev setup"
   echo ""
-  echo "Language Development - JS TS Commands:"
+  echo "Language Development - JS TS:"
   echo "  nodejs          node js engine"
   echo "  nvm             Node Version Manager"
   echo "  tsc             Typescript compiler"
   echo "  jsdev           JS TS dev setup"
   echo ""
-  echo "Language Development - Lua Commands:"
+  echo "Language Development - Lua:"
   echo "  stylua          extremely fast Lua formatter"
   echo ""
-  echo "Language Development - Python Commands:"
+  echo "Language Development - Python:"
   echo "  uv              extremely fast Python package installer and resolver"
   echo "  ruff            an extremely fast Python linter and code formatter"
   echo "  pydev           Python dev setup"
   echo ""
-  echo "Language Development - Rust Commands:"
+  echo "Language Development - Rust:"
   echo "  rust            rust programming language"
   echo ""
-  echo "Language Development - Zig Commands:"
+  echo "Language Development - Zig:"
   echo "  zig             zig programming language"
   echo "  zls             zig language server"
   echo "  zigdev          zig language setup"
   echo ""
-  echo "Go Development Tools Commands:"
+  echo "Go Development Tools:"
   echo "  go-blueprint    Go-blueprint allows users to spin up a quick Go project using a popular framework"
   echo "  gowebly         CLI tool to create amazing web applications with Go"
   echo "  goplay          The Go Playground client"
@@ -88,37 +88,37 @@ gup_install_usage() {
   echo "  swag            Automatically generate RESTful API documentation with Swagger 2.0 for Go"
   echo "  templ           An HTML templating language for Go that has great developer tooling"
   echo ""
-  echo "Linter / Formatter / Code Quality Commands:"
+  echo "Linter / Formatter / Code Quality:"
   echo "  scc             Sloc Cloc and Code (scc)"
   echo "  yamlfmt         an extensible command line tool or library to format yaml files."
   echo "  ruxx            ruxx xml linter formatter"
   echo "  rusq            rusq sql linter formatter"
   echo ""
-  echo "Editors & IDEs Commands:"
+  echo "Editors & IDEs:"
   echo "  neovim          NeoVIM"
   echo "  crush           Glamourous agentic coding for all"
   echo ""
-  echo "Observability & Monitoring Commands:"
+  echo "Observability & Monitoring:"
   echo "  btop            btop"
   echo "  gotop           gotop terminal based graphical activity monitor"
   echo ""
-  echo "Containers & Orchestration Commands:"
+  echo "Containers & Orchestration:"
   echo "  lazydocker      A simple terminal UI for docker and docker-compose"
   echo "  kubectl         kubectl"
   echo "  k9s             Kubernetes CLI"
   echo "  act             Run your GitHub Actions locally"
   echo ""
-  echo "Cloud / Hosting CLI Tools Commands:"
+  echo "Cloud / Hosting CLI Tools:"
   echo "  b2              Backblaze B2 cli tool"
   echo "  githubcli       github cli - gh"
   echo "  forgejocli      forgejo cli - fj"
   echo ""
-  echo "Web / Frontend / Site / Proxies Commands:"
+  echo "Web / Frontend / Site / Proxies:"
   echo "  xcaddy          xcaddy builds custom Caddy binaries with plugins"
   echo "  hugo            hugo website generator"
   echo "  tailwindcss     tailwindcss cli"
   echo ""
-  echo "Utilities & CLI Helpers Commands:"
+  echo "Utilities & CLI Helpers:"
   echo "  duf             Disk Usage/Free Utility"
   echo "  gdu             Fast disk usage analyzer with console interface written in Go"
   echo "  gum             A tool for glamorous shell scripts"
@@ -133,17 +133,17 @@ gup_install_usage() {
   echo "  marp            Marp CLI is a Markdown presentation tool"
   echo "  present         presentation tool"
   echo ""
-  echo "Infrastructure & DevOps Commands:"
+  echo "Infrastructure & DevOps:"
   echo "  distrobuilder   Distrobuilder is a tool to build Linux distributions and images"
   echo ""
-  echo "Packaging / Binary Tools Commands:"
+  echo "Packaging / Binary Tools:"
   echo "  upx             Ultimate Packer for eXecutables"
   echo ""
-  echo "Database Code Generation Commands:"
+  echo "Database Code Generation:"
   echo "  goose           Database migration tool for Go"
   echo "  sqlc            Generate type-safe code from SQL"
   echo ""
-  echo "Security & Vulnerability Scanning Commands:"
+  echo "Security & Vulnerability Scanning:"
   echo "  mkcert          mkcert is a simple tool for making locally-trusted development certificates"
   echo "  gitleaks        checks for accidental secrets leaks"
   echo "  golangci-lint   golangci-lint is a linters aggregator for Go"
@@ -153,7 +153,7 @@ gup_install_usage() {
   echo "  trivy           Comprehensive and versatile security scanner"
   echo "  sectools        security tools"
   echo ""
-  echo "Fonts & Assets Commands:"
+  echo "Fonts & Assets:"
   echo "  nerdfonts       nerdfonts installer"
   echo ""
   if [ -n "$long_usage" ]; then
@@ -1508,7 +1508,7 @@ _inspect_args_section() {
       printf '%s\n' "args:"
       _is_head=1
     fi
-    printf -- '- ${args[%s]} = %s\n' "$_is_k" "$_is_v"
+    printf -- '- %s = %s\n' "\${args[$_is_k]}" "$_is_v"
   done
   if [ -z "$_is_head" ]; then
     printf '%s\n' "args: none"
@@ -1522,7 +1522,7 @@ _inspect_deps_section() {
       printf '%s\n' "" "deps:"
       _id_head=1
     fi
-    printf -- '- ${deps[%s]} = %s\n' "$_id_k" "$_id_v"
+    printf -- '- %s = %s\n' "\${deps[$_id_k]}" "$_id_v"
   done
 }
 
@@ -1543,10 +1543,10 @@ _inspect_env_value() {
 
 _inspect_other_section() {
   printf '%s\n' "" "other_args:"
-  printf -- '- ${other_args[*]} = %s\n' "$1"
+  printf -- '- %s = %s\n' "\${other_args[*]}" "$1"
   _io_i=0
   for _io_a in $1; do
-    printf -- '- ${other_args[%s]} = %s\n' "$_io_i" "$_io_a"
+    printf -- '- %s = %s\n' "\${other_args[$_io_i]}" "$_io_a"
     _io_i=$((_io_i + 1))
   done
 }
@@ -2318,36 +2318,36 @@ install_usage() {
   echo "  update          update script for apt update"
   echo "  devsetup        common dev tool setup"
   echo ""
-  echo "Language Development - Go Commands:"
+  echo "Language Development - Go:"
   echo "  go              go programming language"
   echo "  tinygo          tinygo is a Go compiler for small places"
   echo "  gopls           Go language server"
   echo "  dlv             Delve is a source level debugger for Go programs"
   echo "  godev           Go dev setup"
   echo ""
-  echo "Language Development - JS TS Commands:"
+  echo "Language Development - JS TS:"
   echo "  nodejs          node js engine"
   echo "  nvm             Node Version Manager"
   echo "  tsc             Typescript compiler"
   echo "  jsdev           JS TS dev setup"
   echo ""
-  echo "Language Development - Lua Commands:"
+  echo "Language Development - Lua:"
   echo "  stylua          extremely fast Lua formatter"
   echo ""
-  echo "Language Development - Python Commands:"
+  echo "Language Development - Python:"
   echo "  uv              extremely fast Python package installer and resolver"
   echo "  ruff            an extremely fast Python linter and code formatter"
   echo "  pydev           Python dev setup"
   echo ""
-  echo "Language Development - Rust Commands:"
+  echo "Language Development - Rust:"
   echo "  rust            rust programming language"
   echo ""
-  echo "Language Development - Zig Commands:"
+  echo "Language Development - Zig:"
   echo "  zig             zig programming language"
   echo "  zls             zig language server"
   echo "  zigdev          zig language setup"
   echo ""
-  echo "Go Development Tools Commands:"
+  echo "Go Development Tools:"
   echo "  go-blueprint    Go-blueprint allows users to spin up a quick Go project using a popular framework"
   echo "  gowebly         CLI tool to create amazing web applications with Go"
   echo "  goplay          The Go Playground client"
@@ -2360,37 +2360,37 @@ install_usage() {
   echo "  swag            Automatically generate RESTful API documentation with Swagger 2.0 for Go"
   echo "  templ           An HTML templating language for Go that has great developer tooling"
   echo ""
-  echo "Linter / Formatter / Code Quality Commands:"
+  echo "Linter / Formatter / Code Quality:"
   echo "  scc             Sloc Cloc and Code (scc)"
   echo "  yamlfmt         an extensible command line tool or library to format yaml files."
   echo "  ruxx            ruxx xml linter formatter"
   echo "  rusq            rusq sql linter formatter"
   echo ""
-  echo "Editors & IDEs Commands:"
+  echo "Editors & IDEs:"
   echo "  neovim          NeoVIM"
   echo "  crush           Glamourous agentic coding for all"
   echo ""
-  echo "Observability & Monitoring Commands:"
+  echo "Observability & Monitoring:"
   echo "  btop            btop"
   echo "  gotop           gotop terminal based graphical activity monitor"
   echo ""
-  echo "Containers & Orchestration Commands:"
+  echo "Containers & Orchestration:"
   echo "  lazydocker      A simple terminal UI for docker and docker-compose"
   echo "  kubectl         kubectl"
   echo "  k9s             Kubernetes CLI"
   echo "  act             Run your GitHub Actions locally"
   echo ""
-  echo "Cloud / Hosting CLI Tools Commands:"
+  echo "Cloud / Hosting CLI Tools:"
   echo "  b2              Backblaze B2 cli tool"
   echo "  githubcli       github cli - gh"
   echo "  forgejocli      forgejo cli - fj"
   echo ""
-  echo "Web / Frontend / Site / Proxies Commands:"
+  echo "Web / Frontend / Site / Proxies:"
   echo "  xcaddy          xcaddy builds custom Caddy binaries with plugins"
   echo "  hugo            hugo website generator"
   echo "  tailwindcss     tailwindcss cli"
   echo ""
-  echo "Utilities & CLI Helpers Commands:"
+  echo "Utilities & CLI Helpers:"
   echo "  duf             Disk Usage/Free Utility"
   echo "  gdu             Fast disk usage analyzer with console interface written in Go"
   echo "  gum             A tool for glamorous shell scripts"
@@ -2405,17 +2405,17 @@ install_usage() {
   echo "  marp            Marp CLI is a Markdown presentation tool"
   echo "  present         presentation tool"
   echo ""
-  echo "Infrastructure & DevOps Commands:"
+  echo "Infrastructure & DevOps:"
   echo "  distrobuilder   Distrobuilder is a tool to build Linux distributions and images"
   echo ""
-  echo "Packaging / Binary Tools Commands:"
+  echo "Packaging / Binary Tools:"
   echo "  upx             Ultimate Packer for eXecutables"
   echo ""
-  echo "Database Code Generation Commands:"
+  echo "Database Code Generation:"
   echo "  goose           Database migration tool for Go"
   echo "  sqlc            Generate type-safe code from SQL"
   echo ""
-  echo "Security & Vulnerability Scanning Commands:"
+  echo "Security & Vulnerability Scanning:"
   echo "  mkcert          mkcert is a simple tool for making locally-trusted development certificates"
   echo "  gitleaks        checks for accidental secrets leaks"
   echo "  golangci-lint   golangci-lint is a linters aggregator for Go"
@@ -2425,7 +2425,7 @@ install_usage() {
   echo "  trivy           Comprehensive and versatile security scanner"
   echo "  sectools        security tools"
   echo ""
-  echo "Fonts & Assets Commands:"
+  echo "Fonts & Assets:"
   echo "  nerdfonts       nerdfonts installer"
   echo ""
   if [ -n "$long_usage" ]; then
@@ -2472,7 +2472,7 @@ install_gup_parse() {
 }
 
 install_gup_command() {
-  _inspect_cmd=install_gup
+  _inspect_cmd="install_gup"
   install_gup_parse "$@"
   set -eu
 
@@ -2523,7 +2523,7 @@ install_update_parse() {
 }
 
 install_update_command() {
-  _inspect_cmd=install_update
+  _inspect_cmd="install_update"
   install_update_parse "$@"
   set -eu
 
@@ -2579,7 +2579,7 @@ install_devsetup_parse() {
 }
 
 install_devsetup_command() {
-  _inspect_cmd=install_devsetup
+  _inspect_cmd="install_devsetup"
   install_devsetup_parse "$@"
   install_godev_command
   install_jsdev_command
@@ -2641,7 +2641,7 @@ install_go_parse() {
 }
 
 install_go_command() {
-  _inspect_cmd=install_go
+  _inspect_cmd="install_go"
   install_go_parse "$@"
   set -eu
 
@@ -2651,8 +2651,12 @@ install_go_command() {
   IDIR=/usr/local/lib
   BDIR=/usr/local/bin
 
-  release=$(git ls-remote --heads "${REPO}" | grep release-branch.go1 | sed 's/.*go1/go1/' | sort -V | tail -1)
-  vers=$(git ls-remote --tags "${REPO}" | grep -E ${release}.[0-9]+ | sed 's/.*go1/go1/' | sort -V | tail -1)
+  vers=$(git ls-remote --tags "${REPO}" | grep -E 'refs/tags/go[0-9]+\.[0-9]+(\.[0-9]+)?$' | awk '{print $2}' | sed 's/refs\/tags\///' | sort -V | uniq | tail -1)
+
+  if [ -z "${vers}" ]; then
+    echo "failed to determine latest Go version" >&2
+    exit 1
+  fi
 
   download() {
     echo "download $1 version"
@@ -2717,7 +2721,7 @@ install_tinygo_parse() {
 }
 
 install_tinygo_command() {
-  _inspect_cmd=install_tinygo
+  _inspect_cmd="install_tinygo"
   install_tinygo_parse "$@"
   set -eu
 
@@ -2801,7 +2805,7 @@ install_gopls_parse() {
 }
 
 install_gopls_command() {
-  _inspect_cmd=install_gopls
+  _inspect_cmd="install_gopls"
   install_gopls_parse "$@"
   set -eu
 
@@ -2846,7 +2850,7 @@ install_dlv_parse() {
 }
 
 install_dlv_command() {
-  _inspect_cmd=install_dlv
+  _inspect_cmd="install_dlv"
   install_dlv_parse "$@"
   set -eu
 
@@ -2890,7 +2894,7 @@ install_godev_parse() {
 }
 
 install_godev_command() {
-  _inspect_cmd=install_godev
+  _inspect_cmd="install_godev"
   install_godev_parse "$@"
   echo "install go"
   install_go_command
@@ -2988,7 +2992,7 @@ install_nodejs_parse() {
 }
 
 install_nodejs_command() {
-  _inspect_cmd=install_nodejs
+  _inspect_cmd="install_nodejs"
   install_nodejs_parse "$@"
   set -eu
 
@@ -3080,7 +3084,7 @@ install_nvm_parse() {
 }
 
 install_nvm_command() {
-  _inspect_cmd=install_nvm
+  _inspect_cmd="install_nvm"
   install_nvm_parse "$@"
   set -eu
 
@@ -3128,7 +3132,7 @@ install_tsc_parse() {
 }
 
 install_tsc_command() {
-  _inspect_cmd=install_tsc
+  _inspect_cmd="install_tsc"
   install_tsc_parse "$@"
   gup_ensure_node
   # The npm "tsc" package is a deprecated stub; the compiler is in "typescript".
@@ -3167,7 +3171,7 @@ install_jsdev_parse() {
 }
 
 install_jsdev_command() {
-  _inspect_cmd=install_jsdev
+  _inspect_cmd="install_jsdev"
   install_jsdev_parse "$@"
   install_nodejs_command
   install_tsc_command
@@ -3205,7 +3209,7 @@ install_stylua_parse() {
 }
 
 install_stylua_command() {
-  _inspect_cmd=install_stylua
+  _inspect_cmd="install_stylua"
   install_stylua_parse "$@"
   set -eu
 
@@ -3271,7 +3275,7 @@ install_uv_parse() {
 }
 
 install_uv_command() {
-  _inspect_cmd=install_uv
+  _inspect_cmd="install_uv"
   install_uv_parse "$@"
   set -eu
 
@@ -3335,7 +3339,7 @@ install_ruff_parse() {
 }
 
 install_ruff_command() {
-  _inspect_cmd=install_ruff
+  _inspect_cmd="install_ruff"
   install_ruff_parse "$@"
   set -eu
 
@@ -3399,7 +3403,7 @@ install_pydev_parse() {
 }
 
 install_pydev_command() {
-  _inspect_cmd=install_pydev
+  _inspect_cmd="install_pydev"
   install_pydev_parse "$@"
   install_uv_command
   install_ruff_command
@@ -3439,7 +3443,7 @@ install_rust_parse() {
 }
 
 install_rust_command() {
-  _inspect_cmd=install_rust
+  _inspect_cmd="install_rust"
   install_rust_parse "$@"
   set -eu
 
@@ -3492,7 +3496,7 @@ install_zig_parse() {
 }
 
 install_zig_command() {
-  _inspect_cmd=install_zig
+  _inspect_cmd="install_zig"
   install_zig_parse "$@"
   set -eu
 
@@ -3565,7 +3569,7 @@ install_zls_parse() {
 }
 
 install_zls_command() {
-  _inspect_cmd=install_zls
+  _inspect_cmd="install_zls"
   install_zls_parse "$@"
   APP="zls"
   REPO="zigtools/zls"
@@ -3628,7 +3632,7 @@ install_zigdev_parse() {
 }
 
 install_zigdev_command() {
-  _inspect_cmd=install_zigdev
+  _inspect_cmd="install_zigdev"
   install_zigdev_parse "$@"
   install_zig_command
   install_zls_command
@@ -3666,7 +3670,7 @@ install_go_blueprint_parse() {
 }
 
 install_go_blueprint_command() {
-  _inspect_cmd=install_go_blueprint
+  _inspect_cmd="install_go_blueprint"
   install_go_blueprint_parse "$@"
   set -eu
 
@@ -3710,7 +3714,7 @@ install_gowebly_parse() {
 }
 
 install_gowebly_command() {
-  _inspect_cmd=install_gowebly
+  _inspect_cmd="install_gowebly"
   install_gowebly_parse "$@"
   set -eu
 
@@ -3754,7 +3758,7 @@ install_goplay_parse() {
 }
 
 install_goplay_command() {
-  _inspect_cmd=install_goplay
+  _inspect_cmd="install_goplay"
   install_goplay_parse "$@"
   set -eu
 
@@ -3798,7 +3802,7 @@ install_gotests_parse() {
 }
 
 install_gotests_command() {
-  _inspect_cmd=install_gotests
+  _inspect_cmd="install_gotests"
   install_gotests_parse "$@"
   set -eu
 
@@ -3842,7 +3846,7 @@ install_impl_parse() {
 }
 
 install_impl_command() {
-  _inspect_cmd=install_impl
+  _inspect_cmd="install_impl"
   install_impl_parse "$@"
   set -eu
 
@@ -3886,7 +3890,7 @@ install_gomodifytags_parse() {
 }
 
 install_gomodifytags_command() {
-  _inspect_cmd=install_gomodifytags
+  _inspect_cmd="install_gomodifytags"
   install_gomodifytags_parse "$@"
   set -eu
 
@@ -3930,7 +3934,7 @@ install_air_parse() {
 }
 
 install_air_command() {
-  _inspect_cmd=install_air
+  _inspect_cmd="install_air"
   install_air_parse "$@"
   set -eu
 
@@ -3974,7 +3978,7 @@ install_gofumpt_parse() {
 }
 
 install_gofumpt_command() {
-  _inspect_cmd=install_gofumpt
+  _inspect_cmd="install_gofumpt"
   install_gofumpt_parse "$@"
   set -eu
 
@@ -4018,7 +4022,7 @@ install_goimports_parse() {
 }
 
 install_goimports_command() {
-  _inspect_cmd=install_goimports
+  _inspect_cmd="install_goimports"
   install_goimports_parse "$@"
   set -eu
 
@@ -4061,7 +4065,7 @@ install_swag_parse() {
 }
 
 install_swag_command() {
-  _inspect_cmd=install_swag
+  _inspect_cmd="install_swag"
   install_swag_parse "$@"
   set -eu
 
@@ -4113,7 +4117,7 @@ install_templ_parse() {
 }
 
 install_templ_command() {
-  _inspect_cmd=install_templ
+  _inspect_cmd="install_templ"
   install_templ_parse "$@"
   set -eu
 
@@ -4157,7 +4161,7 @@ install_scc_parse() {
 }
 
 install_scc_command() {
-  _inspect_cmd=install_scc
+  _inspect_cmd="install_scc"
   install_scc_parse "$@"
   set -eu
 
@@ -4209,7 +4213,7 @@ install_yamlfmt_parse() {
 }
 
 install_yamlfmt_command() {
-  _inspect_cmd=install_yamlfmt
+  _inspect_cmd="install_yamlfmt"
   install_yamlfmt_parse "$@"
   set -eu
 
@@ -4253,7 +4257,7 @@ install_ruxx_parse() {
 }
 
 install_ruxx_command() {
-  _inspect_cmd=install_ruxx
+  _inspect_cmd="install_ruxx"
   install_ruxx_parse "$@"
   set -eu
 
@@ -4297,7 +4301,7 @@ install_rusq_parse() {
 }
 
 install_rusq_command() {
-  _inspect_cmd=install_rusq
+  _inspect_cmd="install_rusq"
   install_rusq_parse "$@"
   set -eu
 
@@ -4341,7 +4345,7 @@ install_neovim_parse() {
 }
 
 install_neovim_command() {
-  _inspect_cmd=install_neovim
+  _inspect_cmd="install_neovim"
   install_neovim_parse "$@"
   set -eu
 
@@ -4409,7 +4413,7 @@ install_crush_parse() {
 }
 
 install_crush_command() {
-  _inspect_cmd=install_crush
+  _inspect_cmd="install_crush"
   install_crush_parse "$@"
   set -eu
 
@@ -4453,7 +4457,7 @@ install_btop_parse() {
 }
 
 install_btop_command() {
-  _inspect_cmd=install_btop
+  _inspect_cmd="install_btop"
   install_btop_parse "$@"
   set -eu
 
@@ -4547,7 +4551,7 @@ install_gotop_parse() {
 }
 
 install_gotop_command() {
-  _inspect_cmd=install_gotop
+  _inspect_cmd="install_gotop"
   install_gotop_parse "$@"
   set -eu
 
@@ -4611,7 +4615,7 @@ install_lazydocker_parse() {
 }
 
 install_lazydocker_command() {
-  _inspect_cmd=install_lazydocker
+  _inspect_cmd="install_lazydocker"
   install_lazydocker_parse "$@"
   set -eu
 
@@ -4675,7 +4679,7 @@ install_kubectl_parse() {
 }
 
 install_kubectl_command() {
-  _inspect_cmd=install_kubectl
+  _inspect_cmd="install_kubectl"
   install_kubectl_parse "$@"
   set -eu
 
@@ -4724,7 +4728,7 @@ install_k9s_parse() {
 }
 
 install_k9s_command() {
-  _inspect_cmd=install_k9s
+  _inspect_cmd="install_k9s"
   install_k9s_parse "$@"
   set -eu
 
@@ -4788,7 +4792,7 @@ install_act_parse() {
 }
 
 install_act_command() {
-  _inspect_cmd=install_act
+  _inspect_cmd="install_act"
   install_act_parse "$@"
   set -eu
 
@@ -4855,7 +4859,7 @@ install_b2_parse() {
 }
 
 install_b2_command() {
-  _inspect_cmd=install_b2
+  _inspect_cmd="install_b2"
   install_b2_parse "$@"
   set -eu
 
@@ -4907,7 +4911,7 @@ install_githubcli_parse() {
 }
 
 install_githubcli_command() {
-  _inspect_cmd=install_githubcli
+  _inspect_cmd="install_githubcli"
   install_githubcli_parse "$@"
   set -eu
 
@@ -4985,7 +4989,7 @@ install_forgejocli_parse() {
 }
 
 install_forgejocli_command() {
-  _inspect_cmd=install_forgejocli
+  _inspect_cmd="install_forgejocli"
   install_forgejocli_parse "$@"
   set -eu
 
@@ -5056,7 +5060,7 @@ install_xcaddy_parse() {
 }
 
 install_xcaddy_command() {
-  _inspect_cmd=install_xcaddy
+  _inspect_cmd="install_xcaddy"
   install_xcaddy_parse "$@"
   set -eu
 
@@ -5100,7 +5104,7 @@ install_hugo_parse() {
 }
 
 install_hugo_command() {
-  _inspect_cmd=install_hugo
+  _inspect_cmd="install_hugo"
   install_hugo_parse "$@"
   set -eu
 
@@ -5157,7 +5161,7 @@ install_tailwindcss_parse() {
 }
 
 install_tailwindcss_command() {
-  _inspect_cmd=install_tailwindcss
+  _inspect_cmd="install_tailwindcss"
   install_tailwindcss_parse "$@"
   set -eu
 
@@ -5220,7 +5224,7 @@ install_duf_parse() {
 }
 
 install_duf_command() {
-  _inspect_cmd=install_duf
+  _inspect_cmd="install_duf"
   install_duf_parse "$@"
   set -eu
 
@@ -5264,7 +5268,7 @@ install_gdu_parse() {
 }
 
 install_gdu_command() {
-  _inspect_cmd=install_gdu
+  _inspect_cmd="install_gdu"
   install_gdu_parse "$@"
   set -eu
 
@@ -5308,7 +5312,7 @@ install_gum_parse() {
 }
 
 install_gum_command() {
-  _inspect_cmd=install_gum
+  _inspect_cmd="install_gum"
   install_gum_parse "$@"
   set -eu
 
@@ -5360,7 +5364,7 @@ install_lazygit_parse() {
 }
 
 install_lazygit_command() {
-  _inspect_cmd=install_lazygit
+  _inspect_cmd="install_lazygit"
   install_lazygit_parse "$@"
   set -eu
 
@@ -5424,7 +5428,7 @@ install_muffet_parse() {
 }
 
 install_muffet_command() {
-  _inspect_cmd=install_muffet
+  _inspect_cmd="install_muffet"
   install_muffet_parse "$@"
   set -eu
 
@@ -5468,7 +5472,7 @@ install_s5cmd_parse() {
 }
 
 install_s5cmd_command() {
-  _inspect_cmd=install_s5cmd
+  _inspect_cmd="install_s5cmd"
   install_s5cmd_parse "$@"
   set -eu
 
@@ -5512,7 +5516,7 @@ install_sshconfig_parse() {
 }
 
 install_sshconfig_command() {
-  _inspect_cmd=install_sshconfig
+  _inspect_cmd="install_sshconfig"
   install_sshconfig_parse "$@"
   set -eu
 
@@ -5556,7 +5560,7 @@ install_task_parse() {
 }
 
 install_task_command() {
-  _inspect_cmd=install_task
+  _inspect_cmd="install_task"
   install_task_parse "$@"
   set -eu
 
@@ -5621,7 +5625,7 @@ install_timer_parse() {
 }
 
 install_timer_command() {
-  _inspect_cmd=install_timer
+  _inspect_cmd="install_timer"
   install_timer_parse "$@"
   set -eu
 
@@ -5665,7 +5669,7 @@ install_usql_parse() {
 }
 
 install_usql_command() {
-  _inspect_cmd=install_usql
+  _inspect_cmd="install_usql"
   install_usql_parse "$@"
   set -eu
 
@@ -5709,7 +5713,7 @@ install_ytdlp_parse() {
 }
 
 install_ytdlp_command() {
-  _inspect_cmd=install_ytdlp
+  _inspect_cmd="install_ytdlp"
   install_ytdlp_parse "$@"
   set -eu
 
@@ -5774,7 +5778,7 @@ install_marp_parse() {
 }
 
 install_marp_command() {
-  _inspect_cmd=install_marp
+  _inspect_cmd="install_marp"
   install_marp_parse "$@"
   set -eu
 
@@ -5838,7 +5842,7 @@ install_present_parse() {
 }
 
 install_present_command() {
-  _inspect_cmd=install_present
+  _inspect_cmd="install_present"
   install_present_parse "$@"
   set -eu
 
@@ -5882,7 +5886,7 @@ install_distrobuilder_parse() {
 }
 
 install_distrobuilder_command() {
-  _inspect_cmd=install_distrobuilder
+  _inspect_cmd="install_distrobuilder"
   install_distrobuilder_parse "$@"
   set -eu
 
@@ -5944,7 +5948,7 @@ install_upx_parse() {
 }
 
 install_upx_command() {
-  _inspect_cmd=install_upx
+  _inspect_cmd="install_upx"
   install_upx_parse "$@"
   set -eu
 
@@ -6008,7 +6012,7 @@ install_goose_parse() {
 }
 
 install_goose_command() {
-  _inspect_cmd=install_goose
+  _inspect_cmd="install_goose"
   install_goose_parse "$@"
   set -eu
 
@@ -6052,7 +6056,7 @@ install_sqlc_parse() {
 }
 
 install_sqlc_command() {
-  _inspect_cmd=install_sqlc
+  _inspect_cmd="install_sqlc"
   install_sqlc_parse "$@"
   set -eu
 
@@ -6096,7 +6100,7 @@ install_mkcert_parse() {
 }
 
 install_mkcert_command() {
-  _inspect_cmd=install_mkcert
+  _inspect_cmd="install_mkcert"
   install_mkcert_parse "$@"
   set -eu
 
@@ -6143,7 +6147,7 @@ install_gitleaks_parse() {
 }
 
 install_gitleaks_command() {
-  _inspect_cmd=install_gitleaks
+  _inspect_cmd="install_gitleaks"
   install_gitleaks_parse "$@"
   set -eu
 
@@ -6208,7 +6212,7 @@ install_golangci_lint_parse() {
 }
 
 install_golangci_lint_command() {
-  _inspect_cmd=install_golangci_lint
+  _inspect_cmd="install_golangci_lint"
   install_golangci_lint_parse "$@"
   set -eu
 
@@ -6252,7 +6256,7 @@ install_nilaway_parse() {
 }
 
 install_nilaway_command() {
-  _inspect_cmd=install_nilaway
+  _inspect_cmd="install_nilaway"
   install_nilaway_parse "$@"
   set -eu
 
@@ -6296,7 +6300,7 @@ install_govulncheck_parse() {
 }
 
 install_govulncheck_command() {
-  _inspect_cmd=install_govulncheck
+  _inspect_cmd="install_govulncheck"
   install_govulncheck_parse "$@"
   set -eu
 
@@ -6340,7 +6344,7 @@ install_staticcheck_parse() {
 }
 
 install_staticcheck_command() {
-  _inspect_cmd=install_staticcheck
+  _inspect_cmd="install_staticcheck"
   install_staticcheck_parse "$@"
   set -eu
 
@@ -6384,7 +6388,7 @@ install_trivy_parse() {
 }
 
 install_trivy_command() {
-  _inspect_cmd=install_trivy
+  _inspect_cmd="install_trivy"
   install_trivy_parse "$@"
   set -eu
 
@@ -6448,7 +6452,7 @@ install_sectools_parse() {
 }
 
 install_sectools_command() {
-  _inspect_cmd=install_sectools
+  _inspect_cmd="install_sectools"
   install_sectools_parse "$@"
   install_mkcert_command
   install_gitleaks_command
@@ -6506,7 +6510,7 @@ install_nerdfonts_parse() {
 }
 
 install_nerdfonts_command() {
-  _inspect_cmd=install_nerdfonts
+  _inspect_cmd="install_nerdfonts"
   install_nerdfonts_parse "$@"
   set -eu
 
@@ -6683,7 +6687,7 @@ remove_neovim_parse() {
 }
 
 remove_neovim_command() {
-  _inspect_cmd=remove_neovim
+  _inspect_cmd="remove_neovim"
   remove_neovim_parse "$@"
   set -eu
 

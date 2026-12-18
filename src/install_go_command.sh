@@ -6,8 +6,12 @@ DLREPO="https://dl.google.com/go"
 IDIR=/usr/local/lib
 BDIR=/usr/local/bin
 
-release=$(git ls-remote --heads "${REPO}" | grep release-branch.go1 | sed 's/.*go1/go1/' | sort -V | tail -1)
-vers=$(git ls-remote --tags "${REPO}" | grep -E ${release}.[0-9]+ | sed 's/.*go1/go1/' | sort -V | tail -1)
+vers=$(git ls-remote --tags "${REPO}" | grep -E 'refs/tags/go[0-9]+\.[0-9]+(\.[0-9]+)?$' | awk '{print $2}' | sed 's/refs\/tags\///' | sort -V | uniq | tail -1)
+
+if [ -z "${vers}" ]; then
+    echo "failed to determine latest Go version" >&2
+    exit 1
+fi
 
 download() {
     echo "download $1 version"

@@ -122,6 +122,7 @@ gup_install_usage() {
   echo "  duf             Disk Usage/Free Utility"
   echo "  gdu             Fast disk usage analyzer with console interface written in Go"
   echo "  gum             A tool for glamorous shell scripts"
+  echo "  eza             The next ls"
   echo "  lazygit         A simple terminal UI for git commands"
   echo "  muffet          A fast, concurrent web link checker"
   echo "  s5cmd           s5cmd is a super fast and highly parallel S3 and local filesystem execution"
@@ -1052,6 +1053,23 @@ gup_install_gum_usage() {
 }
 
 
+# :command.usage.install_eza
+gup_install_eza_usage() {
+  echo "gup install eza - The next ls"
+  echo ""
+  echo "Usage:"
+  echo "  gup install eza"
+  echo "  gup install eza --help | -h"
+  echo ""
+  if [ -n "$long_usage" ]; then
+    echo "Options:"
+    echo "  --help, -h"
+    echo "    Show this help"
+    echo ""
+  fi
+}
+
+
 # :command.usage.install_lazygit
 gup_install_lazygit_usage() {
   echo "gup install lazygit - A simple terminal UI for git commands"
@@ -1763,6 +1781,10 @@ _inspect_collect_install_gum() {
   :
 }
 
+_inspect_collect_install_eza() {
+  :
+}
+
 _inspect_collect_install_lazygit() {
   :
 }
@@ -2023,6 +2045,9 @@ inspect_args() {
       ;;
     install_gum)
       _inspect_collect_install_gum | _inspect_sort | _inspect_args_section
+      ;;
+    install_eza)
+      _inspect_collect_install_eza | _inspect_sort | _inspect_args_section
       ;;
     install_lazygit)
       _inspect_collect_install_lazygit | _inspect_sort | _inspect_args_section
@@ -2394,6 +2419,7 @@ install_usage() {
   echo "  duf             Disk Usage/Free Utility"
   echo "  gdu             Fast disk usage analyzer with console interface written in Go"
   echo "  gum             A tool for glamorous shell scripts"
+  echo "  eza             The next ls"
   echo "  lazygit         A simple terminal UI for git commands"
   echo "  muffet          A fast, concurrent web link checker"
   echo "  s5cmd           s5cmd is a super fast and highly parallel S3 and local filesystem execution"
@@ -5332,6 +5358,82 @@ install_gum_command() {
   go install "${module}@${vers}"
 }
 
+# :command.function install_eza
+install_eza_parse() {
+  _options_ended=false
+  _pos=0
+  if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+    long_usage=yes
+    gup_install_eza_usage
+    exit 0
+  fi
+  while [ $# -gt 0 ]; do
+    _parse_key="$1"
+    if [ "$_options_ended" = true ]; then
+      _parse_key=""
+    fi
+    case "$_parse_key" in
+      -[a-zA-Z0-9][a-zA-Z0-9]*)
+        _cluster="${1#-}"
+        shift
+        while [ -n "$_cluster" ]; do
+          _c="${_cluster#"${_cluster%?}"}"
+          _cluster="${_cluster%?}"
+          set -- "-$_c" "$@"
+        done
+        continue ;;
+      --) shift; _options_ended=true ;;
+      -*) echo "invalid option: $1" >&2; exit 1 ;;
+      *) break ;;
+    esac
+  done
+}
+
+install_eza_command() {
+  _inspect_cmd="install_eza"
+  install_eza_parse "$@"
+  set -eu
+
+  APP="eza"
+  REPO="eza-community/eza"
+
+  # Prefer the musl build when running on a musl-based system (e.g. Alpine).
+  if ldd --version 2>&1 | grep -qi musl || ls /lib/ld-musl-*.so.1 >/dev/null 2>&1; then
+    LIBC="musl"
+  else
+    LIBC="gnu"
+  fi
+
+  case "${LIBC}" in
+    musl) ASSET_FILTER='test("x86_64-unknown-linux-musl\\.tar\\.gz$")' ;;
+    *)    ASSET_FILTER='test("x86_64-unknown-linux-gnu\\.tar\\.gz$")' ;;
+  esac
+  gup_fetch_release "${REPO}" "${ASSET_FILTER}"
+
+  download() {
+    echo "download $1 version"
+    echo "installing ${GUP_REL_VERSION}"
+
+    tmp_dir=$(gup_mktemp_dir)
+    trap '[ -z "${tmp_dir:-}" ] || rm -rf "${tmp_dir}"' EXIT
+
+    gup_download "${GUP_REL_DL}" "${tmp_dir}/${GUP_REL_FN}"
+    tar axf "${tmp_dir}/${GUP_REL_FN}" -C "${tmp_dir}" "${APP}"
+    _gup_install_binary "${tmp_dir}/${APP}"
+  }
+
+  if [ -z "$(command -v "${APP}")" ]; then
+    download new
+  else
+    APPVER=$($(command -v "${APP}") --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
+    if [ "${APPVER}" = "${GUP_REL_VERSION}" ]; then
+        echo "${APP} version is current"
+    else
+        download "${GUP_REL_VERSION}"
+    fi
+  fi
+}
+
 # :command.function install_lazygit
 install_lazygit_parse() {
   _options_ended=false
@@ -6604,6 +6706,7 @@ install_command() {
     duf) install_duf_command "$@" ;;
     gdu) install_gdu_command "$@" ;;
     gum) install_gum_command "$@" ;;
+    eza) install_eza_command "$@" ;;
     lazygit) install_lazygit_command "$@" ;;
     muffet) install_muffet_command "$@" ;;
     s5cmd) install_s5cmd_command "$@" ;;

@@ -196,6 +196,9 @@ commands:
       - name: gum
         help: A tool for glamorous shell scripts
         group: Utilities & CLI Helpers
+      - name: eza
+        help: The next ls
+        group: Utilities & CLI Helpers
       - name: lazygit
         help: A simple terminal UI for git commands
         group: Utilities & CLI Helpers

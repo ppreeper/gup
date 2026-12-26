@@ -24,7 +24,8 @@ download() {
     trap '[ -z "${tmp_dir:-}" ] || rm -rf "${tmp_dir}"' EXIT
 
     gup_download "${GUP_REL_DL}" "${tmp_dir}/${GUP_REL_FN}"
-    tar axf "${tmp_dir}/${GUP_REL_FN}" -C "${tmp_dir}" "${APP}"
+    # The archive stores the binary as ./eza, so extract everything without stripping.
+    _gup_extract_tarball "${tmp_dir}/${GUP_REL_FN}" "${tmp_dir}" 0
     _gup_install_binary "${tmp_dir}/${APP}"
 }
 
